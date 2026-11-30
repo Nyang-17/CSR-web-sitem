@@ -1,0 +1,6 @@
+{
+  "name": "Take the Password Test",
+  "description": "Test your password strength, character variety, and estimated time to crack.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
