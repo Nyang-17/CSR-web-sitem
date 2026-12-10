@@ -12,23 +12,21 @@ export default function App() {
   const [username, setUsername] = useState('');
   const [isUsernameLocked, setIsUsernameLocked] = useState(false);
 
-  // Sayfa yüklendiğinde diğer standdan (Deepfake) gelen çerezi kontrol et
   useEffect(() => {
     const match = document.cookie.match(/(?:^|; )csr_username=([^;]*)/);
     const cookieUser = match ? decodeURIComponent(match[1]) : null;
 
     if (cookieUser) {
       setUsername(cookieUser);
-      setIsUsernameLocked(true); // Çerez varsa kilitle
+      setIsUsernameLocked(true); 
     } else {
-      setIsUsernameLocked(false); // Çerez yoksa (İlk stand burasıysa) açık bırak
+      setIsUsernameLocked(false); 
     }
   }, []);
 
   const analysis = useMemo(() => analyzePassword(password), [password]);
 
   const submitScore = () => {
-    // Ziyaretçi adını girmediyse uyar
     if (username.trim() === "") {
       alert("Lütfen teste başlamadan önce bir Kullanıcı Adı belirleyin.");
       return;
@@ -39,18 +37,15 @@ export default function App() {
       return;
     }
 
-    // İlk kez isim giriliyorsa, diğer stand için telefona kaydet
     if (!isUsernameLocked) {
       document.cookie = `csr_username=${encodeURIComponent(username)}; domain=.naophoria.com; path=/; max-age=86400`;
-      setIsUsernameLocked(true); // Kaydettikten sonra kilitle
+      setIsUsernameLocked(true); 
     }
 
-    // GERÇEK PUANLAMA MANTIĞI: zxcvbn'nin 0-4 arası skorunu 100 üzerinden hesapla
-    // (Eğer utils/passwordAnalyzer içinde 'score' dönmüyorsa, crack time üzerinden hesaplanmalıdır, şimdilik score varsayıyoruz)
+
     const scoreMultiplier = [0, 25, 50, 75, 100];
     const finalScore = analysis.score !== undefined ? scoreMultiplier[analysis.score] : 0;
 
-    // Google Sheets (Apps Script) bağlantınız
     const scriptURL = "https://script.google.com/macros/s/AKfycbymUo1jVqIUAFtzxPh8yyhCMHd3BalsiFJbUGpDfo7TF6N8oQgsEw-jIBTOKiR9RfFt/exec";
     
     fetch(scriptURL, {
@@ -80,7 +75,7 @@ export default function App() {
           CSR Password Test
         </h1>
 
-        {/* KULLANICI ADI GİRİŞİ (TASARIMI DÜZELTİLDİ) */}
+        {//}
         <div className="mb-6 w-full max-w-[400px] mx-auto">
           <label className="block text-[#38bdf8] text-sm font-bold mb-2 text-center">
             Participant Nickname (For Leaderboard)
@@ -116,7 +111,7 @@ export default function App() {
         </div>
 
         <form onSubmit={(e) => e.preventDefault()} autoComplete="off">
-          {/* ŞİFRE GİRİŞ KUTUSU TASARIMI (Arkadaşınızın renkleri Deepfake'e uyarlandı) */}
+          {//}
           <div className={`w-full border-[3px] rounded-lg overflow-hidden transition-colors duration-150 ${analysis.borderClass} ${analysis.bgClass}`}>
             <input
               id="password-test-input"
@@ -161,7 +156,7 @@ export default function App() {
           </p>
         </div>
 
-        {/* PUANI KAYDET BUTONU (Deepfake Buton Tasarımı) */}
+        {//}
         <div className="mt-8 text-center">
           <button
             onClick={submitScore}
