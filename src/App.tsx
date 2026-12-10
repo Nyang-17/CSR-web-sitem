@@ -26,12 +26,8 @@ export default function App() {
 
   const analysis = useMemo(() => analyzePassword(password), [password]);
 const submitScore = () => {
-  
     if (username.trim() === "") {
       alert("Lütfen teste başlamadan önce bir Kullanıcı Adı belirleyin!");
-      
-      const userInput = document.querySelector('input[placeholder="e.g. Captain_35"]') as HTMLInputElement;
-      if (userInput) userInput.focus();
       return;
     }
 
@@ -81,12 +77,12 @@ const submitScore = () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         game: "password",
+        module: "Password", 
         username: username,
-        score: finalScore
+        score: finalScore 
       })
     }).then(() => alert(`Skorunuz (${finalScore} Puan) başarıyla kaydedildi!`));
   };
-
 
     const scoreMultiplier = [0, 25, 50, 75, 100];
     const finalScore = analysis.score !== undefined ? scoreMultiplier[analysis.score] : 0;
