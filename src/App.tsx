@@ -25,10 +25,13 @@ export default function App() {
   }, []);
 
   const analysis = useMemo(() => analyzePassword(password), [password]);
-
-  const submitScore = () => {
+const submitScore = () => {
+  
     if (username.trim() === "") {
-      alert("Lütfen teste başlamadan önce bir Kullanıcı Adı belirleyin.");
+      alert("Lütfen teste başlamadan önce bir Kullanıcı Adı belirleyin!");
+      
+      const userInput = document.querySelector('input[placeholder="e.g. Captain_35"]') as HTMLInputElement;
+      if (userInput) userInput.focus();
       return;
     }
 
@@ -41,6 +44,48 @@ export default function App() {
       document.cookie = `csr_username=${encodeURIComponent(username)}; domain=.naophoria.com; path=/; max-age=86400`;
       setIsUsernameLocked(true); 
     }
+
+    let hamPuan = 0;
+    
+    if (password.length < 6) {
+      hamPuan = 0;
+    } else if (password.length < 8) {
+      hamPuan = 25;
+    } else if (password.length < 12) {
+      hamPuan = 50;
+    } else {
+      hamPuan = 75; 
+    }
+
+    let cesitlilik = 0;
+    if (/[a-z]/.test(password)) cesitlilik++;
+    if (/[A-Z]/.test(password)) cesitlilik++;
+    if (/[0-9]/.test(password)) cesitlilik++;
+    if (/[^A-Za-z0-9]/.test(password)) cesitlilik++; 
+
+    if (cesitlilik === 1 && password.length >= 6) {
+      hamPuan = Math.max(0, hamPuan - 25);
+    } else if (cesitlilik === 3) {
+      hamPuan += 15;
+    } else if (cesitlilik === 4) {
+      hamPuan += 25;
+    }
+
+    const finalScore = Math.min(100, Math.max(0, hamPuan));
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycbymUo1jVqIUAFtzxPh8yyhCMHd3BalsiFJbUGpDfo7TF6N8oQgsEw-jIBTOKiR9RfFt/exec";
+    
+    fetch(scriptURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        game: "password",
+        username: username,
+        score: finalScore
+      })
+    }).then(() => alert(`Skorunuz (${finalScore} Puan) başarıyla kaydedildi!`));
+  };
 
 
     const scoreMultiplier = [0, 25, 50, 75, 100];
