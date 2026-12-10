@@ -37,7 +37,7 @@ export default function App() {
 
     const finalScore = analysis.score !== undefined ? analysis.score * 25 : 50;
 
-    const scriptURL = "https://script.google.com/macros/s/SİZİN_KODUNUZ/exec";
+    const scriptURL = "https://script.google.com/macros/s/AKfycbwb-_Nrz6KaCU9SeowEwZ96vdFrI7pFLRLiwH-Aw6RZ6OKYiuU72svlIR9p3jAzudAQ/exec";
     fetch(scriptURL, {
       method: 'POST',
       mode: 'no-cors',
