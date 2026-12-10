@@ -120,7 +120,6 @@ const submitScore = () => {
           CSR Password Test
         </h1>
 
-        {//}
         <div className="mb-6 w-full max-w-[400px] mx-auto">
           <label className="block text-[#38bdf8] text-sm font-bold mb-2 text-center">
             Participant Nickname (For Leaderboard)
@@ -156,7 +155,6 @@ const submitScore = () => {
         </div>
 
         <form onSubmit={(e) => e.preventDefault()} autoComplete="off">
-          {//}
           <div className={`w-full border-[3px] rounded-lg overflow-hidden transition-colors duration-150 ${analysis.borderClass} ${analysis.bgClass}`}>
             <input
               id="password-test-input"
@@ -201,7 +199,6 @@ const submitScore = () => {
           </p>
         </div>
 
-        {//}
         <div className="mt-8 text-center">
           <button
             onClick={submitScore}
