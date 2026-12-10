@@ -5,11 +5,9 @@ import './index.css';
 createRoot(document.getElementById('root')!).render(<App />);
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Çerezi okuyan küçük fonksiyon
     const eslesme = document.cookie.match(/(?:^|; )csr_username=([^;]*)/);
     const cookieUser = eslesme ? decodeURIComponent(eslesme[1]) : null;
     
-    // Arkadaşınızın HTML'indeki input ID'sini buraya yazın
     const isimKutusu = document.getElementById('username-input') as HTMLInputElement; 
 
     if (cookieUser && isimKutusu) {
@@ -20,8 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isimKutusu.readOnly = false;
     }
 
-    // Şifre testi "Tamamla / Başla" butonuna basıldığında ismi çereze kaydetme:
-    const submitBtn = document.getElementById('submit-btn'); // Kendi buton ID'niz
+    const submitBtn = document.getElementById('submit-btn'); 
     if(submitBtn) {
         submitBtn.addEventListener('click', () => {
             if(isimKutusu.value.trim() !== "") {
