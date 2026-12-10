@@ -3,14 +3,52 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { analyzePassword } from './utils/passwordAnalyzer';
 
 export default function App() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [username, setUsername] = useState('');
+  const [isUsernameLocked, setIsUsernameLocked] = useState(false);
+
+  useEffect(() => {
+    const match = document.cookie.match(/(?:^|; )csr_username=([^;]*)/);
+    const cookieUser = match ? decodeURIComponent(match[1]) : null;
+
+    if (cookieUser) {
+      setUsername(cookieUser);
+      setIsUsernameLocked(true);
+    }
+  }, []);
 
   const analysis = useMemo(() => analyzePassword(password), [password]);
+
+  const submitScore = () => {
+    if (!password) {
+      alert("Lütfen test etmek için bir şifre girin.");
+      return;
+    }
+
+    if (!isUsernameLocked && username.trim() !== "") {
+      document.cookie = `csr_username=${encodeURIComponent(username)}; domain=.naophoria.com; path=/; max-age=86400`;
+      setIsUsernameLocked(true);
+    }
+
+    const finalScore = analysis.score !== undefined ? analysis.score * 25 : 50;
+
+    const scriptURL = "https://script.google.com/macros/s/SİZİN_KODUNUZ/exec";
+    fetch(scriptURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        game: "password",
+        username: username || "Bilinmeyen",
+        score: finalScore
+      })
+    }).then(() => alert("Şifre puanınız kaydedildi!"));
+  };
 
   const indicators = [
     { label: 'Lower case', active: analysis.hasLower },
@@ -28,6 +66,17 @@ export default function App() {
         <h1 className="text-[28px] sm:text-[34px] font-normal tracking-[-0.015em] text-[#2A2C2E] leading-tight mb-2">
           CSR Password Test
         </h1>
+
+        <div className="mb-4 w-full">
+        <input
+        type="text"
+        placeholder="Kullanıcı Adı"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+        readOnly={isUsernameLocked}
+        className={`w-full text-center text-[18px] py-2 px-4 outline-none border-2 rounded ${isUsernameLocked ? 'bg-[#e9ecef] border-gray-300 text-gray-600' : 'bg-white border-[#26282A] text-[#26282A]'}`}
+        />
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
           <p className="text-[14px] sm:text-[15.5px] text-[#26282A] leading-snug">
@@ -113,6 +162,14 @@ export default function App() {
           <p className="text-[14px] sm:text-[15px] leading-[1.55] text-[#26282A]">
             <strong className="font-bold">Review:</strong> {analysis.review}
           </p>
+        </div>
+        <div className="mt-8 text-center">
+        <button
+        onClick={submitScore}
+        className="bg-[#26282A] text-white px-6 py-3 rounded-lg font-bold text-[16px] hover:bg-black transition-colors"
+        >
+        Sonucu ve Puanı Kaydet
+        </button>
         </div>
       </section>
     </main>
