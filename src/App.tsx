@@ -1,3 +1,4 @@
+
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -18,31 +19,32 @@ export default function App() {
 
     if (cookieUser) {
       setUsername(cookieUser);
-      setIsUsernameLocked(true); 
+      setIsUsernameLocked(true);
     } else {
-      setIsUsernameLocked(false); 
+      setIsUsernameLocked(false);
     }
   }, []);
 
   const analysis = useMemo(() => analyzePassword(password), [password]);
-const submitScore = () => {
-    if (username.trim() === "") {
-      alert("Lütfen teste başlamadan önce bir Kullanıcı Adı belirleyin!");
+
+  const submitScore = () => {
+    if (username.trim() === '') {
+      alert('Lütfen teste başlamadan önce bir Kullanıcı Adı belirleyin!');
       return;
     }
 
     if (!password) {
-      alert("Lütfen test etmek için bir şifre girin.");
+      alert('Lütfen test etmek için bir şifre girin.');
       return;
     }
 
     if (!isUsernameLocked) {
       document.cookie = `csr_username=${encodeURIComponent(username)}; domain=.naophoria.com; path=/; max-age=86400`;
-      setIsUsernameLocked(true); 
+      setIsUsernameLocked(true);
     }
 
     let hamPuan = 0;
-    
+
     if (password.length < 6) {
       hamPuan = 0;
     } else if (password.length < 8) {
@@ -50,14 +52,15 @@ const submitScore = () => {
     } else if (password.length < 12) {
       hamPuan = 50;
     } else {
-      hamPuan = 75; 
+      hamPuan = 75;
     }
 
     let cesitlilik = 0;
+
     if (/[a-z]/.test(password)) cesitlilik++;
     if (/[A-Z]/.test(password)) cesitlilik++;
     if (/[0-9]/.test(password)) cesitlilik++;
-    if (/[^A-Za-z0-9]/.test(password)) cesitlilik++; 
+    if (/[^A-Za-z0-9]/.test(password)) cesitlilik++;
 
     if (cesitlilik === 1 && password.length >= 6) {
       hamPuan = Math.max(0, hamPuan - 25);
@@ -69,36 +72,22 @@ const submitScore = () => {
 
     const finalScore = Math.min(100, Math.max(0, hamPuan));
 
-    const scriptURL = "https://script.google.com/macros/s/AKfycbymUo1jVqIUAFtzxPh8yyhCMHd3BalsiFJbUGpDfo7TF6N8oQgsEw-jIBTOKiR9RfFt/exec";
-    
+    const scriptURL =
+      'https://script.google.com/macros/s/AKfycbymUo1jVqIUAFtzxPh8yyhCMHd3BalsiFJbUGpDfo7TF6N8oQgsEw-jIBTOKiR9RfFt/exec';
+
     fetch(scriptURL, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        game: "password",
-        module: "Password", 
+        game: 'password',
+        module: 'Password',
         username: username,
-        score: finalScore 
-      })
-    }).then(() => alert(`Skorunuz (${finalScore} Puan) başarıyla kaydedildi!`));
-  };
-
-    const scoreMultiplier = [0, 25, 50, 75, 100];
-    const finalScore = analysis.score !== undefined ? scoreMultiplier[analysis.score] : 0;
-
-    const scriptURL = "https://script.google.com/macros/s/AKfycbymUo1jVqIUAFtzxPh8yyhCMHd3BalsiFJbUGpDfo7TF6N8oQgsEw-jIBTOKiR9RfFt/exec";
-    
-    fetch(scriptURL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        game: "password",
-        username: username,
-        score: finalScore
-      })
-    }).then(() => alert(`Skorunuz (${finalScore} Puan) başarıyla kaydedildi!`));
+        score: finalScore,
+      }),
+    }).then(() =>
+      alert(`Skorunuz (${finalScore} Puan) başarıyla kaydedildi!`)
+    );
   };
 
   const indicators = [
@@ -106,12 +95,14 @@ const submitScore = () => {
     { label: 'Upper case', active: analysis.hasUpper },
     { label: 'Numbers', active: analysis.hasNumbers },
     { label: 'Symbols', active: analysis.hasSymbols },
-    };
+  ];
 
   return (
     <main className="min-h-screen w-full flex flex-col items-center justify-center px-5 py-12 bg-[#0f172a]">
-      <section aria-label="Password strength test" className="w-full max-w-[680px] mx-auto bg-[#1e293b] p-6 sm:p-8 rounded-xl shadow-lg border border-[#475569]">
-        
+      <section
+        aria-label="Password strength test"
+        className="w-full max-w-[680px] mx-auto bg-[#1e293b] p-6 sm:p-8 rounded-xl shadow-lg border border-[#475569]"
+      >
         <h1 className="text-[28px] sm:text-[34px] font-bold text-[#38bdf8] text-center mb-6">
           CSR Password Test
         </h1>
@@ -127,9 +118,10 @@ const submitScore = () => {
             onChange={(e) => setUsername(e.target.value)}
             readOnly={isUsernameLocked}
             className={`w-full text-center text-[16px] py-3 px-4 outline-none border rounded-lg font-semibold transition-colors
-              ${isUsernameLocked 
-                ? 'bg-[#334155] border-[#475569] text-gray-400 cursor-not-allowed' 
-                : 'bg-[#0f172a] border-[#38bdf8] text-white focus:ring-2 focus:ring-[#38bdf8]'
+              ${
+                isUsernameLocked
+                  ? 'bg-[#334155] border-[#475569] text-gray-400 cursor-not-allowed'
+                  : 'bg-[#0f172a] border-[#38bdf8] text-white focus:ring-2 focus:ring-[#38bdf8]'
               }`}
           />
         </div>
@@ -151,7 +143,9 @@ const submitScore = () => {
         </div>
 
         <form onSubmit={(e) => e.preventDefault()} autoComplete="off">
-          <div className={`w-full border-[3px] rounded-lg overflow-hidden transition-colors duration-150 ${analysis.borderClass} ${analysis.bgClass}`}>
+          <div
+            className={`w-full border-[3px] rounded-lg overflow-hidden transition-colors duration-150 ${analysis.borderClass} ${analysis.bgClass}`}
+          >
             <input
               id="password-test-input"
               type={showPassword ? 'text' : 'password'}
@@ -163,7 +157,11 @@ const submitScore = () => {
               spellCheck={false}
               className="w-full bg-[#0f172a] text-white placeholder:text-gray-500 text-center text-[22px] sm:text-[25px] py-4 px-4 outline-none tracking-[0.1em]"
             />
-            <div role="status" aria-live="polite" className={`w-full py-2 px-4 text-center text-white font-bold text-[15px] transition-colors duration-150 select-none ${analysis.bgClass}`}>
+            <div
+              role="status"
+              aria-live="polite"
+              className={`w-full py-2 px-4 text-center text-white font-bold text-[15px] transition-colors duration-150 select-none ${analysis.bgClass}`}
+            >
               {analysis.label}
             </div>
           </div>
@@ -171,11 +169,19 @@ const submitScore = () => {
 
         <div className="mt-4 px-3 sm:px-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13.5px] sm:text-[14px]">
           <span className="font-bold text-white tabular-nums whitespace-nowrap">
-            {analysis.length} {analysis.length === 1 ? 'character' : 'characters'} containing:
+            {analysis.length}{' '}
+            {analysis.length === 1 ? 'character' : 'characters'} containing:
           </span>
           <div className="flex flex-1 items-center justify-between sm:justify-around gap-4 min-w-[260px]">
             {indicators.map((item) => (
-              <span key={item.label} className={`whitespace-nowrap transition-colors duration-150 ${item.active ? 'text-[#4ade80] font-bold' : 'text-gray-500 font-normal'}`}>
+              <span
+                key={item.label}
+                className={`whitespace-nowrap transition-colors duration-150 ${
+                  item.active
+                    ? 'text-[#4ade80] font-bold'
+                    : 'text-gray-500 font-normal'
+                }`}
+              >
                 {item.label}
               </span>
             ))}
@@ -183,15 +189,21 @@ const submitScore = () => {
         </div>
 
         <div className="mt-10 sm:mt-11 text-center">
-          <p className="text-[14px] text-gray-400 mb-1">Time to crack your password:</p>
-          <p aria-live="polite" className="text-[32px] sm:text-[36px] font-bold text-white tracking-[-0.01em] tabular-nums leading-tight">
+          <p className="text-[14px] text-gray-400 mb-1">
+            Time to crack your password:
+          </p>
+          <p
+            aria-live="polite"
+            className="text-[32px] sm:text-[36px] font-bold text-white tracking-[-0.01em] tabular-nums leading-tight"
+          >
             {analysis.crackTimeDisplay}
           </p>
         </div>
 
         <div className="mt-6 text-center max-w-[610px] mx-auto">
           <p className="text-[14px] sm:text-[15px] leading-[1.55] text-gray-300">
-            <strong className="font-bold text-white">Review:</strong> {analysis.review}
+            <strong className="font-bold text-white">Review:</strong>{' '}
+            {analysis.review}
           </p>
         </div>
 
@@ -203,7 +215,6 @@ const submitScore = () => {
             Sonucu ve Puanı Kaydet
           </button>
         </div>
-
       </section>
     </main>
   );
