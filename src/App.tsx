@@ -106,7 +106,7 @@ const submitScore = () => {
     { label: 'Upper case', active: analysis.hasUpper },
     { label: 'Numbers', active: analysis.hasNumbers },
     { label: 'Symbols', active: analysis.hasSymbols },
-  ];
+    };
 
   return (
     <main className="min-h-screen w-full flex flex-col items-center justify-center px-5 py-12 bg-[#0f172a]">
